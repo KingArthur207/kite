@@ -20,9 +20,9 @@ PORT=8765
 
 # --- hashes: written by publish.py, do not edit by hand ---
 HASHES='
-b7ccd91c012c4d18483a5a8882ced8e29d58a0be7e6dc6e731cc62fef66aba19  board.py
+148985ae8e2db2301e36405cb043715df6617d6dfa479204ddced8d3def6c982  board.py
 52e5830daf6b605c0fe0f8aa10ae6f056e711eff7bdaf195f3ec5b5476533c1b  kite_common.py
-ae2a6d22541f01b6ba28253078e2b8d5545708a2531899a7e1f8f45ad303a659  kite-link.service
+628696a5ed30e75da1274e8bb626c39712b90a9be7a4fc32e2c318879f10df66  kite-link.service
 '
 # --- end hashes ---
 
