@@ -472,8 +472,12 @@ def test_dashboard_message_known_false_positives(text):
     assert forbidden(text)
 
 
-def test_dashboard_messages_end_to_end_speak_only_safe_text():
+def test_dashboard_messages_end_to_end_speak_only_safe_text(monkeypatch):
     from test_caregiver_inbox import FakeSpacetime, make, say
+
+    from earpiece import spacetime
+    # this checks the filter on every case at once; the per-minute cap has its own tests in test_caregiver_flood.py
+    monkeypatch.setattr(spacetime, "CAREGIVER_MAX_SPOKEN", len(C["caregiver"]["allow"]))
     fake = FakeSpacetime()
     inbox, got, http = make(fake)
     inbox.poll(http)

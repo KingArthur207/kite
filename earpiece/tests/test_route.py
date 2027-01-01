@@ -168,7 +168,9 @@ def test_heading_from_track():
 # ====================================================================== parsing and wording
 def test_decode_polyline_matches_googles_reference_example():
     pts = R.decode_polyline("_p~iF~ps|U_ulLnnqC_mqNvxq`@")
-    assert pts == pytest.approx([(38.5, -120.2), (40.7, -120.95), (43.252, -126.453)])
+    want = [(38.5, -120.2), (40.7, -120.95), (43.252, -126.453)]
+    assert len(pts) == len(want)
+    assert all(p == pytest.approx(w) for p, w in zip(pts, want))   # approx does not accept nested sequences
 
 
 def test_parse_live_response_and_make_it_speakable():
