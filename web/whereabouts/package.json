@@ -9,5 +9,10 @@
   },
   "devDependencies": {
     "wrangler": "^4.63.0"
+  },
+  "overrides": {
+    "miniflare": {
+      "ws": "^8.23.4"
+    }
   }
 }
